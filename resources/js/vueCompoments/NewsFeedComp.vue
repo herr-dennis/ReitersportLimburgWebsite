@@ -117,6 +117,11 @@ onMounted(()=>{
                 <p>{{ item.description }}</p>
                 <strong>{{ item.price }} €</strong>
                 <p>{{contactText}}</p>
+                <img
+                    class="offer-image"
+                    :src="'storage/' + item.image"
+                    alt="Angebotsbild"
+                >
 
             </li>
         </ul>
@@ -241,7 +246,19 @@ $bg: #f7f7fb;
     line-height: 1.45;
     font-size: .95rem;
 }
+.offer-image {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: 260px;
 
+    margin-top: 1rem;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 10px;
+}
 .news-feed__li strong {
     display: inline-flex;
     align-items: center;

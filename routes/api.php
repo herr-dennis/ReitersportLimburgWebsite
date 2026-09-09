@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Offer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -9,7 +10,11 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::get('login', function (Request $request) {
 
+
+
+});
 Route::get('/news', function (Request $request) {
 
     try{
@@ -47,4 +52,32 @@ Route::get("/marken", function (Request $request) {
 
     return response()->json($logos);
 
+});
+
+Route::post('/offer', function (Request $request) {
+
+    $validated = $request->validate([
+        'name' => ['required', 'string', 'max:255'],
+        'description' => ['required', 'string'],
+        'price' => ['required', 'string', 'max:255'],
+        'image' => ['nullable', 'image', 'max:5120'],
+    ]);
+
+    $imagePath = null;
+
+    if ($request->hasFile('image')) {
+        $imagePath = $request->file('image')->store('offers', 'public');
+    }
+
+    $offer = Offer::query()->create([
+        'name' => $validated['name'],
+        'description' => $validated['description'],
+        'price' => $validated['price'],
+        'image' => $imagePath,
+    ]);
+
+    return response()->json([
+        'message' => 'Offer erstellt',
+        'offer' => $offer,
+    ], 201);
 });

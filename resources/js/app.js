@@ -7,6 +7,7 @@ import HorseCategory from './vueCompoments/cardsHorseCategoryComp.vue';
 import Administrator from './vueCompoments/adminArea.vue';
 import GardenCards from './vueCompoments/cardsHorseCategoryComp.vue';
 import FeedCards from './vueCompoments/cardsHorseCategoryComp.vue';
+import LoginComp from './vueCompoments/loginComp.vue';
 import translateHorseCategory from './translate/horseCategoryTranslate.js';
 import gardenCategories from "./translate/gardenTranslate.js";
 import categories_feed from "./translate/feedTranslate.js";
@@ -23,6 +24,7 @@ const registry = {
     GardenCards,
     FeedCards,
     RiderCards,
+    LoginComp,
 
 };
 

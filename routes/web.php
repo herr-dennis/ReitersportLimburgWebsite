@@ -1,11 +1,16 @@
 <?php
 
+use App\Models\Stuff;
+use App\Models\User;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
-
+use Illuminate\Http\Request;
 // Startseite (greift globalen Fallback)
 Route::get('/', fn() => view('mainPage'))->name('home');
 
@@ -35,12 +40,21 @@ Route::middleware('locale.nl')->group(function () {
     Route::get(__('messages.routes.garden'), fn() => view('gardenView'))->name('nl.tuin');
 });
 
+
+Route::get("/login", fn() => view('loginView'))->name('login');
+
 // Optional: App-Locale zurücksetzen (nicht zwingend)
 App::setLocale(config('app.locale'));
 
 // routes/web.php
 
-Route::get("/Admin", function () { return view('adminView');})->name('admin');
+Route::get("/admin", function () {
+
+      if (!Auth::check()) {
+          return redirect()->route('login');
+      }
+
+    return view('adminView');})->name('admin');
 
 
 Route::get('/ruitersport limburg/{any?}', function ($any = null) {
@@ -67,6 +81,96 @@ Route::get('/locale/{lang}', function ($lang) {
 
 Route::redirect('/index', '/', 301);
 Route::redirect('/index.html', '/', 301);
+
+
+
+
+Route::POST('/login', function (Request $request) {
+
+    //Kleiner Check
+    //Einfach abbrechen, keine Informationen liefern.
+    try{
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|min:2'
+        ]);
+    }catch (\Exception $e){
+        return response()->json(["message" => "Fehler"],501);
+    }
+
+    //Lädt aus Users
+    if(!Auth::attempt(['email' => request('email'), 'password' => request('password')])){
+        return response()->json(["message" => "Login fehlgeschlagen"], 400);
+    }
+
+    //Neue Session ID verhindert die Übernahme
+    $request->session()->regenerate();
+
+    return response()->json(["message" => "Login erfolgreich"],201);
+
+});
+Route::get('/me', function () {
+    if (!Auth::check()) {
+        return response()->json([
+            'message' => 'Nicht eingeloggt'
+        ],401);
+    }
+
+    return response()->json(
+        Auth::user()->only(['id', 'name', 'role'])
+    );
+});
+Route::get('/logout', function (Request $request) {
+    Auth::logout();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return response()->json([
+        'message' => 'Logout erfolgreich'
+    ]);
+});
+
+Route::get('/createUser', function () {
+
+    try {
+        return DB::transaction(function () {
+
+            $stuff = Stuff::query()->firstOrCreate(
+                [],
+                ['admins' => 0]
+            );
+
+            if ($stuff->admins >= 4) {
+                return response()->json([
+                    'message' => 'Maximale Anzahl an Admins erreicht'
+                ], 403);
+            }
+
+            $user = User::create([
+                'name' => 'Admin',
+                'email' => 'info@schwarz-und-web.de',
+                'password' => Hash::make('Garfield123'),
+            ]);
+
+            $stuff->increment('admins');
+
+            return response()->json([
+                'message' => 'Admin erstellt',
+                'user' => $user,
+            ], 201);
+        });
+
+    } catch (\Exception $e) {
+
+        return response()->json([
+            'message' => 'Fehler beim Erstellen des Admins',
+        ], 500);
+    }
+
+})->name('createUser');
+
+
 Route::get('/{any}', function ($any) {
     if ($any === 'index.html') {
         return redirect('/', 301);

@@ -20,12 +20,12 @@
     "src": "resources/images/logo_lang.png"
   },
   "resources/js/app.js": {
-    "file": "assets/app-Dnv_MpRC.js",
+    "file": "assets/app-DQxsLQtU.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-7SNFD0sp.css"
+      "assets/app-RmEeeElT.css"
     ],
     "assets": [
       "assets/logo_lang-rbqS7E1q.png"

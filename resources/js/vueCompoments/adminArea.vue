@@ -4,39 +4,57 @@ import { ref } from 'vue'
 const name = ref('')
 const description = ref('')
 const price = ref(0)
-const image = ref([]);
-
-
+const image = ref(null)
 
 function handleImageUpload(event) {
     image.value = event.target.files[0]
 }
 
+async function sendAPIRequestOffer() {
+    try {
+        const formData = new FormData()
+
+        formData.append('name', name.value)
+        formData.append('description', description.value)
+        formData.append('price', price.value)
+
+        if (image.value) {
+            formData.append('image', image.value)
+        }
+
+        const response = await fetch('/api/offer', {
+            method: 'POST',
+            body: formData
+        })
+
+        if (response.status === 401) {
+            console.log('Nicht autorisiert')
+            return
+        }
+
+        if (!response.ok) {
+            console.log('Fehler:', response.status)
+            return
+        }
+
+        console.log('fertig')
+    } catch (error) {
+        console.error('Netzwerkfehler:', error)
+    }
+}
 </script>
 
 <template>
-
-
-    <div class="offerSummary">
-        <label>Name</label>
-        <p>{{name}}</p>
-        <label>Description</label>
-        <p>{{description}}</p>
-         <p>Bild</p>
-
-    </div>
-
-
     <h1>Angebote einfügen</h1>
-    <form class="offerForm">
+    <form class="offerForm" @submit.prevent="sendAPIRequestOffer">
         <label>Name</label>
         <input type="text" v-model="name" />
-        <label>Email</label>
+        <label>Description</label>
         <input type="text" v-model="description" />
-        <label>Preis</label>
-        <input type="number" v-model="price" />
+        <label>Price</label>
+        <input type="text" v-model="price" />
         <input type="file" @change="handleImageUpload" accept="image/*">
-
+         <input type="submit" class="submit" />
     </form>
 
 </template>
