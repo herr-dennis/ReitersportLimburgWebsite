@@ -50,15 +50,24 @@ return [
 
         'opening_label' => 'Openingstijden',
 
+
         'opening_hours' => [
-            'tuesday' => 'Dinsdag: 09:00 – 18:00',
-            'wednesday' => 'Woensdag: 09:00 – 18:00',
-            'thursday' => 'Donderdag: Gesloten',
-            'friday' => 'Vrijdag: 09:00 – 18:00',
-            'saturday' => 'Zaterdag: 09:00 – 17:00',
-            'sunday' => 'Zondag: Gesloten',
-            'monday' => 'Maandag: Gesloten',
+            'december_20' => '20 december: Gesloten',
+            'december_21' => '21 december: Gesloten',
+            'december_22' => '22 december: 09:00 – 18:00',
+            'december_23' => '23 december: 09:00 – 18:00',
+            'december_24' => '24 december: 09:00 – 16:00',
+            'december_25' => '25 december: Gesloten',
+            'december_26' => '26 december: Gesloten',
+            'december_27' => '27 december: Gesloten',
+            'december_28' => '28 december: Gesloten',
+            'december_29' => '29 december: 09:00 – 18:00',
+            'december_30' => '30 december: 09:00 – 18:00',
+            'december_31' => '31 december: Gesloten',
+            'january_1' => '1 januari: Gesloten',
+            'january_2' => '2 januari: 09:00 – 17:00',
         ],
+
 
     ],
 

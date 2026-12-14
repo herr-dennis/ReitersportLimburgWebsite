@@ -37,15 +37,24 @@ return [
         'opening_label' => 'Öffnungszeiten',
 
 
+
         'opening_hours' => [
-            'tuesday' => 'Dienstag: 09:00 – 18:00',
-            'wednesday' => 'Mittwoch: 09:00 – 18:00',
-            'thursday' => 'Donnerstag: Geschlossen',
-            'friday' => 'Freitag: 09:00 – 18:00',
-            'saturday' => 'Samstag: 09:00 – 17:00',
-            'sunday' => 'Sonntag: Geschlossen',
-            'monday' => 'Montag: Geschlossen',
+            'december_20' => '20 december: Gesloten',
+            'december_21' => '21 december: Gesloten',
+            'december_22' => '22 december: 09:00 – 18:00',
+            'december_23' => '23 december: 09:00 – 18:00',
+            'december_24' => '24 december: 09:00 – 16:00',
+            'december_25' => '25 december: Gesloten',
+            'december_26' => '26 december: Gesloten',
+            'december_27' => '27 december: Gesloten',
+            'december_28' => '28 december: Gesloten',
+            'december_29' => '29 december: 09:00 – 18:00',
+            'december_30' => '30 december: 09:00 – 18:00',
+            'december_31' => '31 december: Gesloten',
+            'january_1' => '1 januari: Gesloten',
+            'january_2' => '2 januari: 09:00 – 17:00',
         ],
+
     ],
 
     'welcomeText1' => 'Wir freuen uns, Sie in unserem Geschäft in Schinveld begrüßen zu dürfen. Bei uns finden Sie alles rund um Pferd, Stall und Garten – von hochwertigem Reitsportzubehör über sorgfältig ausgewählten Pferdebedarf bis hin zu praktischen Lösungen für Hof und Außenanlagen.',

@@ -27,6 +27,29 @@
 ">
         Deze website is momenteel nog in ontwikkeling.
     </div>
+
+    <div class="container" >
+
+        <h2>Aangepaste openingstijden tijdens de feestdagen</h2>
+
+        <ul>
+            <li>20 december: Gesloten</li>
+            <li>21 december: Gesloten</li>
+            <li>22 december: 09:00 - 18:00 uur</li>
+            <li>23 december: 09:00 - 18:00 uur</li>
+            <li>24 december: 09:00 - 16:00 uur</li>
+            <li>25 december: Gesloten</li>
+            <li>26 december: Gesloten</li>
+            <li>27 december: Gesloten</li>
+            <li>28 december: Gesloten</li>
+            <li>29 december: 09:00 - 18:00 uur</li>
+            <li>30 december: 09:00 - 18:00 uur</li>
+            <li>31 december: Gesloten</li>
+            <li>1 januari: Gesloten</li>
+            <li>2 januari: 09:00 - 17:00 uur</li>
+        </ul>
+
+    </div>
     <div class="container">
 
         <h2>{{__("messages.welcomeTextH2")}}</h2>
